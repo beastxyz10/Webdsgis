@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}오더 조회{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <h1>오더 조회</h1>
+            <p>발주번호 혹은 발주처를 이용을 해서 작업 정보를 조회합니다.</p>
+        </header>
+
+        <nav class="tabs">
+            <a href="{{ url_for('search_page') }}" class="tab {% if request.endpoint == 'search_page' %}active{% endif %}">조회</a>
+            <a href="{{ url_for('work_page') }}" class="tab {% if request.endpoint == 'work_page' %}active{% endif %}">작업등록</a>
+        </nav>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}오더 조회{% endblock %}
+
+{% block content %}
+<section class="card">
+    <form method="get" class="stack-form">
+        <label for="field">검색항목</label>
+        <select id="field" name="field">
+            {% for key, label in search_fields.items() %}
+                <option value="{{ key }}" {% if search_field == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="keyword">검색어</label>
+        <input id="keyword" name="keyword" type="text" value="{{ keyword }}" placeholder="검색어를 입력하세요">
+
+        <button type="submit">검색</button>
+    </form>
+</section>
+
+{% if keyword %}
+<section class="result-summary">
+    <strong>{{ total_count }}건</strong> 검색되었습니다.
+</section>
+
+{% if rows %}
+<section class="result-list">
+    {% for row in rows %}
+    <article class="result-card">
+        {% for field, label in field_labels.items() %}
+        <div class="result-row">
+            <div class="result-label">{{ label }}</div>
+            <div class="result-value">{{ row[field] or "-" }}</div>
+        </div>
+        {% endfor %}
+    </article>
+    {% endfor %}
+</section>
+
+<section class="pager">
+    {% if page_number > 1 %}
+        <a class="pager-button" href="{{ url_for('search_page', keyword=keyword, field=search_field, page=page_number-1) }}">이전</a>
+    {% endif %}
+    <span>{{ page_number }} / {{ total_pages }}</span>
+    {% if page_number < total_pages %}
+        <a class="pager-button" href="{{ url_for('search_page', keyword=keyword, field=search_field, page=page_number+1) }}">다음</a>
+    {% endif %}
+</section>
+{% else %}
+<section class="empty-state">검색 결과가 없습니다.</section>
+{% endif %}
+{% else %}
+<section class="empty-state">파일명 또는 발주번호로 검색해 주세요.</section>
+{% endif %}
+{% endblock %}

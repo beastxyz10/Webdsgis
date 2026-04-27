@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}작업등록{% endblock %}
+
+{% block content %}
+<section class="card">
+    <form method="get" class="stack-form">
+        <label for="sales_doc_no">발주번호</label>
+        <input id="sales_doc_no" name="sales_doc_no" type="text" value="{{ sales_doc_no }}" placeholder="발주번호를 입력하세요">
+        <button type="submit">BOX 찾기</button>
+    </form>
+</section>
+
+<section class="card">
+    <form method="post" class="stack-form">
+        <label for="box_no">BOX 번호</label>
+        <select id="box_no" name="box_no">
+            <option value="">선택하세요</option>
+            {% for match in matches %}
+                <option value="{{ match.box_no }}" {% if selected_box_no == match.box_no|string %}selected{% endif %}>{{ match.box_no }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="hidden" name="sales_doc_no" value="{{ sales_doc_no }}">
+
+        <label for="side_done_date">옆판작업일</label>
+        <input id="side_done_date" name="side_done_date" type="date">
+
+        <label for="bottom_done_date">밑판작업일</label>
+        <input id="bottom_done_date" name="bottom_done_date" type="date">
+
+        <label for="frame_done_date">하조완료일</label>
+        <input id="frame_done_date" name="frame_done_date" type="date">
+
+        <button type="submit">저장</button>
+    </form>
+</section>
+
+{% if sales_doc_no and not matches %}
+<section class="empty-state">선택할 BOX 번호가 없습니다.</section>
+{% endif %}
+{% endblock %}
