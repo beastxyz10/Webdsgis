@@ -9,6 +9,7 @@ from db import (
     SEARCH_FIELDS,
     count_search_results,
     find_boxes_by_sales_doc_no,
+    get_pending_status_summary,
     search_orders,
     test_connection,
     update_work_dates,
@@ -139,6 +140,11 @@ def create_app() -> Flask:
             selected_box_no=selected_box_no,
             matches=matches,
         )
+
+    @app.route("/summary")
+    def summary_page():
+        summary = get_pending_status_summary()
+        return render_template("summary.html", summary=summary)
 
     return app
 

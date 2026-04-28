@@ -26,13 +26,20 @@ DISPLAY_FIELDS = list(FIELD_LABELS.keys())
 TABLE_NAME = "po_all_in_one"
 
 
+def _env_required(name: str) -> str:
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"환경변수 {name} 값을 설정해 주세요.")
+    return value
+
+
 def get_connection():
     return pymysql.connect(
-        host=os.getenv("DB_HOST", "localhost"),
+        host=os.getenv("DB_HOST", "127.0.0.1"),
         port=int(os.getenv("DB_PORT", "3306")),
-        user=os.getenv("DB_USER", "baeiktae"),
-        password=os.getenv("DB_PASSWORD", "Dnflskfk1!"),
-        database=os.getenv("DB_NAME", "baeiktae"),
+        user=_env_required("DB_USER"),
+        password=_env_required("DB_PASSWORD"),
+        database=_env_required("DB_NAME"),
         charset="utf8mb4",
         cursorclass=DictCursor,
         autocommit=False,
@@ -127,3 +134,20 @@ def update_work_dates(
             cursor.execute(sql, values)
             conn.commit()
             return cursor.rowcount
+
+
+def get_pending_status_summary():
+    sql = f"""
+        SELECT
+            COUNT(*) AS record_count,
+            COALESCE(SUM(COALESCE(box_count, 0)), 0) AS box_qty,
+            COALESCE(SUM(COALESCE(box_wood_cost_krw, 0) + COALESCE(box_pack_cost_krw, 0)), 0) AS box_amount
+        FROM {TABLE_NAME}
+        WHERE (bottom_done_date IS NULL OR bottom_done_date = '')
+           OR (side_done_date IS NULL OR side_done_date = '')
+           OR (frame_done_date IS NULL OR frame_done_date = '')
+    """
+    with closing(get_connection()) as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(sql)
+            return cursor.fetchone()
