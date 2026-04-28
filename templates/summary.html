@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}미작업 현황{% endblock %}
+
+{% block content %}
+<section class="summary-grid">
+    <article class="summary-card">
+        <div class="summary-title">미작업 레코드</div>
+        <div class="summary-value">{{ "{:,}".format(summary.record_count or 0) }} 건</div>
+    </article>
+    <article class="summary-card">
+        <div class="summary-title">미작업 수량 (box_count 합계)</div>
+        <div class="summary-value">{{ "{:,}".format(summary.box_qty or 0) }} EA</div>
+    </article>
+    <article class="summary-card">
+        <div class="summary-title">미작업 금액 (목재비+포장비)</div>
+        <div class="summary-value">{{ "{:,}".format(summary.box_amount or 0) }} 원</div>
+    </article>
+</section>
+{% endblock %}

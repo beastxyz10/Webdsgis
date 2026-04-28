@@ -1,4 +1,4 @@
-# 오더 조회 / 작업등록
+# 동신포장사 작업관리 시스템
 
 `agents.md` 요구사항을 바탕으로 만든 Flask 웹 프로젝트입니다.
 
@@ -9,6 +9,7 @@
 - 모바일 화면에 맞춘 큰 글씨 UI
 - 발주번호 like 검색 후 `box_no` 선택
 - 옆판작업일, 밑판작업일, 하조완료일 저장
+- 미작업 레코드/수량/금액 합계 조회
 
 ## 실행 방법
 
@@ -35,16 +36,7 @@ copy .env.example .env
 
 앱 포트와 DB 접속값을 `.env`에서 관리할 수 있습니다.
 
-```env
-APP_HOST=0.0.0.0
-APP_PORT=5004
-FLASK_DEBUG=true
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=baeiktae
-DB_PASSWORD=Dnflskfk1!
-DB_NAME=baeiktae
-```
+`.env.example`의 값을 환경에 맞게 수정하세요. 실제 DB 비밀번호는 코드에 포함하지 말고 `.env`에서만 관리합니다.
 
 5. 서버 실행
 
@@ -60,11 +52,11 @@ http://localhost:5004
 
 ## 환경변수
 
-- `DB_HOST`: 기본값 `mariddb`
+- `DB_HOST`: 기본값 `127.0.0.1`
 - `DB_PORT`: 기본값 `3306`
-- `DB_USER`: 기본값 `baeiktae`
-- `DB_PASSWORD`: 기본값 `Dnflskfk1!`
-- `DB_NAME`: 기본값 `baeiktae`
+- `DB_USER`: DB 계정 (필수)
+- `DB_PASSWORD`: DB 비밀번호 (필수)
+- `DB_NAME`: DB 이름 (필수)
 - `SECRET_KEY`: Flask 세션 키
 - `APP_HOST`: Flask 바인딩 주소, 기본값 `0.0.0.0`
 - `APP_PORT`: Flask 포트, 기본값 `5004`
@@ -74,9 +66,10 @@ http://localhost:5004
 
 - `/search`: 오더번호 조회
 - `/work`: 작업내역 등록
+- `/summary`: 미작업 수량 / 금액 조회
 - `/health/db`: DB 연결 성공 여부 확인
 
 ## 참고
 
 - 작업등록은 `sales_doc_no LIKE '%입력값%'` 와 `box_no = 선택값` 조건으로 해당 레코드를 수정합니다.
-- DB 접속 정보는 코드 기본값으로도 들어있지만 운영 시에는 환경변수 사용을 권장합니다.
+- DB 사용자/비밀번호/DB명은 환경변수 미설정 시 실행되지 않도록 처리되어 있습니다.

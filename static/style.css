@@ -50,7 +50,7 @@ body {
 
 .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin: 16px 0;
 }
@@ -181,6 +181,30 @@ button,
 .empty-state {
     text-align: center;
     font-weight: 700;
+}
+
+.summary-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.summary-card {
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 6px 16px rgba(102, 73, 28, 0.08);
+    padding: 16px;
+}
+
+.summary-title {
+    color: var(--point-dark);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: 800;
 }
 
 @media (max-width: 480px) {
